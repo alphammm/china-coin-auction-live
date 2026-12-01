@@ -7,7 +7,10 @@ on:
       - "scraper/**"
       - ".github/workflows/scrape-jade.yml"
   schedule:
-    - cron: "17 */3 * * *"      # 只在默认分支生效，合入 main 后开始自动跑
+    # 写的是每 3 小时，实际只跑出每天 2-3 次 —— GitHub 的 schedule 是 best-effort，
+    # 高负载时整点附近的任务会被直接丢弃。改为每小时投一次、并错开到冷门分钟，
+    # 被丢掉几次也还剩足够的轮次（公开仓库 Actions 分钟数免费）。
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       mode:

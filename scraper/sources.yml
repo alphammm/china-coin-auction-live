@@ -122,6 +122,8 @@ sources:
   browser: true
   lot_url_pattern: the-saleroom\.com/en-gb/auction-catalogues/.+/lot-
   timeout: 45
+  enabled: false
+  disabled_reason: 2026-11 起 ATG 对数据中心 IP 返回 405 人机墙（探测确认：11.9KB 拦截页，零链接），换地址无效
 - id: ibidder
   name: i-bidder（ATG 英国）
   region: 英国
@@ -136,6 +138,8 @@ sources:
   browser: true
   lot_url_pattern: i-bidder\.com/en-gb/auction-catalogues/.+/lot-
   timeout: 45
+  enabled: false
+  disabled_reason: 2026-11 起 ATG 对数据中心 IP 返回 405 人机墙（探测确认：11.9KB 拦截页，零链接），换地址无效
 - id: easylive
   name: Easy Live Auction（英国小行）
   region: 英国

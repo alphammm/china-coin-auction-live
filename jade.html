@@ -141,6 +141,7 @@
     border-radius:2px;font-family:inherit;font-size:12.5px;outline:none;cursor:pointer}
   .fstat{font-size:11.5px;color:var(--ink3);font-family:Georgia,serif;margin-left:auto;text-align:right;line-height:1.7}
   .fstat b{color:var(--jade-d)}
+  .fstat .stale{color:var(--seal);font-weight:700;cursor:help}
 
   .feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
   .fl{display:flex;flex-direction:column;background:var(--paper2);border:1px solid var(--line);
@@ -851,8 +852,18 @@ function renderFeed(){
   document.getElementById("feedCount").textContent =
     FEED.lots.length ? `${all.length} / ${FEED.lots.length} 条` : "";
   const gen = FEED.generated_at ? new Date(FEED.generated_at) : null;
+  let fresh = "";
+  if(gen && !isNaN(gen)){
+    const hrs = (Date.now() - gen) / 36e5;
+    const age = hrs < 1 ? `${Math.max(1, Math.round(hrs*60))} 分钟前`
+              : hrs < 48 ? `${Math.round(hrs)} 小时前`
+              : `${Math.round(hrs/24)} 天前`;
+    fresh = hrs > 12
+      ? `<span class="stale" title="抓取器每小时跑一轮，超过 12 小时未更新说明定时任务或抓取出了问题">⚠ 数据 ${age}更新</span>`
+      : `数据 ${age}更新`;
+  }
   document.getElementById("fstat").innerHTML = FEED.lots.length
-    ? `共 <b>${FEED.lots.length}</b> 条 · ${new Set(FEED.lots.map(l=>l.house)).size} 家拍行<br>抓取于 ${gen?gen.toLocaleString("zh-CN",{hour12:false}):"—"}`
+    ? `共 <b>${FEED.lots.length}</b> 条 · ${new Set(FEED.lots.map(l=>l.house)).size} 家拍行<br>${fresh}`
     : "";
 
   if(!FEED.lots.length){
@@ -993,10 +1004,20 @@ document.getElementById("moreBtn").addEventListener("click", ()=>{ FS.limit+=48;
 document.getElementById("fimg").addEventListener("click", e=>{
   FS.imgOnly=!FS.imgOnly; e.target.classList.toggle("on",FS.imgOnly); FS.limit=48; renderFeed();
 });
-if(location.protocol.startsWith("http")){
-  fetch("data/lots.json",{cache:"no-store"}).then(r=>r.ok?r.json():null)
-    .then(d=>{ if(adoptData(d)){ buildFilters(); renderFeed(); } }).catch(()=>{});
+/* 数据自愈：随页打包的 lots.js 只是兜底快照。
+   页面载入时依次尝试同目录的 data/lots.json（部署版）与仓库的 raw 地址
+   （公开仓库，带 CORS 头），谁更新用谁 —— 这样即使没有任何部署，
+   打开页面看到的也是抓取器最近一轮的结果。 */
+const REMOTE_DATA =
+  "https://raw.githubusercontent.com/alphammm/china-coin-auction-live/main/data/lots.json";
+function adoptIfNewer(d){
+  if(!d || !Array.isArray(d.lots)) return false;
+  if(FEED.generated_at && d.generated_at && d.generated_at <= FEED.generated_at) return false;
+  FEED = d; buildFilters(); renderFeed(); return true;
 }
+["data/lots.json", REMOTE_DATA].forEach(u=>{
+  fetch(u, {cache:"no-store"}).then(r=>r.ok?r.json():null).then(adoptIfNewer).catch(()=>{});
+});
 
 /* ════════════════ 渲染 ════════════════ */
 function renderPlatforms(){
