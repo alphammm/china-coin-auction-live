@@ -75,7 +75,7 @@ cd ~/Desktop/Claude\ Code/China-Coin-Auction-Live
 
 ---
 
-## 🧿 玉器 / 翡翠版：`jade.html`
+## 🧿 玉器 / 翡翠版：`jade/index.html`
 
 同一套架构的**中国玉器 · 翡翠拍卖聚合**页面，与古钱版并列（页头可互相切换）。
 
@@ -102,7 +102,7 @@ cd ~/Desktop/Claude\ Code/China-Coin-Auction-Live
 | Bonhams | `bonhams.com/search/?q={q}` |
 | Barnebys | `barnebys.com/search?q={q}` |
 
-**维护方式**：打开 `jade.html`，编辑 `<script>` 顶部数据数组 —— `AS_OF` / `AUCTIONS`（档期，`end` 字段可留空即不显示倒计时）/ `CATS`（品类图谱）/ `KW_GROUPS` / `ERAS` / `TIERS` / `PCARDS` / `CONSIGN` / `NOTES`。改完刷新浏览器即可，无需构建。
+**维护方式**：打开 `jade/index.html`，编辑 `<script>` 顶部数据数组 —— `AS_OF` / `AUCTIONS`（档期，`end` 字段可留空即不显示倒计时）/ `CATS`（品类图谱）/ `KW_GROUPS` / `ERAS` / `TIERS` / `PCARDS` / `CONSIGN` / `NOTES`。改完刷新浏览器即可，无需构建。
 
 **数据时点**：2026-08-25。档期以各行官网日历为准；玉器无统一评级体系，站内不列具体估价，一切以平台页面为准。
 
@@ -119,7 +119,7 @@ cd ~/Desktop/Claude\ Code/China-Coin-Auction-Live
 ```
 GitHub Actions（每 3 小时）→ scraper/core.py 抓取 27 个海外源
         → 归一化 / 分类 / 去重 → data/lots.json + data/lots.js
-        → 回写仓库 → jade.html 读取并渲染「实时在拍」区
+        → 回写仓库 → jade/index.html 读取并渲染「实时在拍」区
 ```
 
 `data/lots.js` 是 `window.__JADE_DATA__ = {...}` 包裹版，双击用 `file://` 打开页面时也能读到；

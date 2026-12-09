@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<base href="/jade/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古玉拍卖行名录 · Jade Auction Houses Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#001a3a; --bg2:#0a1e3d; --card:#112a4d; --line:#1f3a63;
+    --jade:#c5a258; --jade-deep:#9a7d3a; --gold:#c5a258; --ink:#e8e4dc;
+    --muted:#8a9ab8; --live:#6fb79a; --shadow:0 8px 30px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"EB Garamond","Noto Serif SC",Georgia,serif;
+    background:radial-gradient(1200px 600px at 80% -10%, rgba(197,162,88,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(0,43,92,.55), transparent 55%),var(--bg);
+    color:var(--ink);line-height:1.55;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  header{padding:24px 28px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+    background:linear-gradient(180deg, rgba(17,20,15,.97), rgba(17,20,15,.82));backdrop-filter:blur(8px)}
+  .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .seal{width:46px;height:46px;border-radius:10px;flex:none;
+    background:linear-gradient(145deg,var(--jade),var(--jade-deep));display:grid;place-items:center;
+    font-size:22px;color:#20160a;font-weight:700;box-shadow:inset 0 0 0 2px rgba(255,255,255,.15),var(--shadow)}
+  h1{font-size:20px;letter-spacing:1px}
+  h1 .en{font-size:11.5px;color:var(--muted);letter-spacing:2px;display:block;font-weight:400;text-transform:uppercase}
+  .tagline{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .nav{display:flex;gap:10px;margin-left:auto}
+  .btn{border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:7px 13px;border-radius:8px;
+    font-size:12.5px;cursor:pointer;font-family:inherit;transition:.15s}
+  .btn:hover{border-color:var(--jade);color:var(--jade)}
+  .intro{padding:18px 28px;color:var(--muted);font-size:13px;max-width:880px}
+  .intro b{color:var(--ink)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
+  .pill .d{width:8px;height:8px;border-radius:50%}
+  section{padding:8px 28px 12px}
+  .sec-h{font-size:15px;color:var(--gold);margin:18px 0 4px;letter-spacing:1px;border-left:3px solid var(--jade-deep);padding-left:10px}
+  .sec-h small{color:var(--muted);font-weight:400;font-size:12px;letter-spacing:0}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));padding:8px 0 6px}
+  .house{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;gap:8px;transition:.15s;box-shadow:var(--shadow)}
+  .house:hover{border-color:var(--jade-deep);transform:translateY(-3px)}
+  .h-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .h-name{font-size:15px;font-weight:600}
+  .h-en{font-size:12px;color:var(--muted)}
+  .h-loc{margin-left:auto;font-size:11.5px;color:var(--muted)}
+  .h-desc{font-size:12.5px;color:#cdd6e6;line-height:1.5}
+  .h-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:5px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+  .tag.agg{color:var(--live);border-color:rgba(98,181,143,.4)}
+  .tag.cons{color:var(--gold);border-color:rgba(201,169,106,.35)}
+  .h-foot{display:flex;align-items:center;gap:10px;margin-top:4px}
+  .site{font-size:12px;color:var(--jade)}
+  .site:hover{text-decoration:underline}
+  .caveat{font-size:11.5px;color:#d8a657;background:rgba(216,166,87,.08);border:1px solid rgba(216,166,87,.25);border-radius:6px;padding:6px 9px}
+  /* live photo gallery */
+  #liveWrap{padding:6px 28px 4px}
+  .lstatus{font-size:12.5px;color:var(--muted);padding:4px 0 6px;max-width:880px}
+  .lstatus b{color:var(--ink)} .lstatus code{background:var(--bg2);padding:1px 6px;border-radius:4px;border:1px solid var(--line);font-size:11.5px}
+  .lgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));padding:6px 0 8px}
+  .lcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.16s;box-shadow:var(--shadow)}
+  .lcard:hover{transform:translateY(-3px);border-color:var(--jade-deep)}
+  .lthumb{position:relative;aspect-ratio:1/1;background:#06132a;overflow:hidden}
+  .lthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+  .lcard:hover .lthumb img{transform:scale(1.05)}
+  .lthumb .lph{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:var(--jade-deep);opacity:.4}
+  .lbadge{position:absolute;top:8px;left:8px;font-size:10.5px;padding:3px 8px;border-radius:6px;background:rgba(10,12,8,.82);backdrop-filter:blur(4px);color:var(--jade);border:1px solid rgba(127,174,142,.3)}
+  .lstat{position:absolute;top:8px;right:8px;font-size:10px;padding:3px 7px;border-radius:6px;font-weight:600;letter-spacing:.5px}
+  .lstat.live{background:rgba(224,107,90,.18);color:#e89484;border:1px solid rgba(224,107,90,.4)}
+  .lstat.up{background:rgba(216,166,87,.16);color:#dcc07a;border:1px solid rgba(216,166,87,.4)}
+  .lcd{position:absolute;bottom:8px;right:8px;font-size:10.5px;padding:4px 8px;border-radius:6px;background:rgba(10,12,8,.85);backdrop-filter:blur(4px);font-variant-numeric:tabular-nums;font-weight:600;border:1px solid var(--line)}
+  .lbody{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .ltt{font-size:12.5px;font-weight:600;line-height:1.4;max-height:3.6em;overflow:hidden}
+  .lprice{font-size:14px;font-weight:700;color:var(--gold);margin-top:auto;font-variant-numeric:tabular-nums}
+  footer{padding:22px 28px 50px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.9;margin-top:14px}
+  [data-lang="en"] .zh{display:none}[data-lang="zh"] .eo{display:none}.en{font-style:normal}
+</style>
+</head>
+<body data-lang="zh">
+<header>
+  <div class="brand">
+    <div class="seal">玉</div>
+    <div>
+      <h1><span class="zh">古玉拍卖行名录</span><span class="eo">Jade Auction Houses Directory</span>
+        <span class="en">CHINESE JADE · AUCTION HOUSE DIRECTORY</span></h1>
+      <div class="tagline"><span class="zh">中国古玉 / 高古玉 拍卖渠道集合 · 标注可实时聚合来源</span>
+        <span class="eo">Houses handling Chinese archaic & antique jade · live-feed sources flagged</span></div>
+    </div>
+    <div class="nav">
+      <a class="btn" href="index.html">← <span class="zh">实时聚合首页</span><span class="eo">Live feed</span></a>
+      <button class="btn" id="langBtn">EN / 中</button>
+    </div>
+  </div>
+</header>
+
+<div class="intro">
+  <span class="zh">古玉没有单一官方接口,<b>真正的实时聚合靠拍卖聚合平台</b>——它们同步数百家拍卖行的在拍拍品。下方标 <span class="pill"><span class="d" style="background:var(--live)"></span>可聚合</span> 的来源即 <code>scraper.py</code> 可接入实时数据的对象;其余为重要送拍/竞买渠道。</span>
+  <span class="eo">There is no single official jade API. <b>Real-time aggregation runs through auction-aggregator platforms</b> that sync live lots from hundreds of houses. Sources marked <span class="pill"><span class="d" style="background:var(--live)"></span>aggregatable</span> are what <code>scraper.py</code> can wire into the live feed; the rest are key channels for consigning or bidding.</span>
+  <div class="legend">
+    <span class="pill"><span class="d" style="background:var(--live)"></span><span class="zh">可实时聚合</span><span class="eo">aggregatable</span></span>
+    <span class="pill"><span class="d" style="background:var(--gold)"></span><span class="zh">接受海外寄拍</span><span class="eo">accepts overseas consignment</span></span>
+  </div>
+</div>
+
+<section id="liveWrap">
+  <div class="sec-h">⦿ <span class="zh">正在拍 / 即将拍 · 实时玉影</span><span class="eo">Live &amp; Upcoming Lots</span>
+    <small id="liveCount"></small></div>
+  <div class="lstatus" id="liveStatus"></div>
+  <div class="lgrid" id="liveGrid"></div>
+</section>
+
+<section id="coveredWrap" style="padding:18px 28px 6px">
+  <div class="sec-h">⦿ <span class="zh">已接入聚合的拍行(自动统计,按在拍玉器数排序)</span><span class="eo">Houses currently aggregated (auto, by live jade lots)</span>
+    <small id="coveredCount"></small></div>
+  <div id="covered" style="display:flex;flex-direction:column;gap:14px;font-size:13px;line-height:1.9"></div>
+</section>
+<script>
+(async()=>{
+  try{
+    const r=await fetch("auctions.json?_="+Math.floor(Date.now()/600000)); const j=await r.json();
+    const now=new Date().toISOString(); const items=(j.items||[]).filter(i=>!i.end_time||i.end_time>=now);
+    const REG={US:"美国 · 加拿大 / US · Canada",EU:"欧洲 / Europe",JP:"日本 / Japan",HK:"香港 · 澳门 / Hong Kong · Macau",CN:"国内 / Mainland China",OT:"其他海外(澳洲/新加坡/台湾/泰国等) / Other"};
+    const by={}; items.forEach(i=>{ const k=i.region||"OT"; by[k]=by[k]||{}; const s=i.source; by[k][s]=by[k][s]||{n:0,zh:i.source_label_zh,en:i.source_label_en,via:i.via}; by[k][s].n++; });
+    const box=document.getElementById("covered"); let total=0;
+    ["HK","CN","EU","US","JP","OT"].forEach(k=>{ const m=by[k]; if(!m) return; const arr=Object.entries(m).sort((a,b)=>b[1].n-a[1].n); total+=arr.length;
+      const div=document.createElement("div"); div.innerHTML=`<div style="color:var(--gold);letter-spacing:1px;margin-bottom:4px">${REG[k]} · ${arr.length} 家 / houses</div>`+
+        arr.map(([s,v])=>`<a class="site" href="index.html?src=${encodeURIComponent(s)}" style="display:inline-block;margin:0 10px 4px 0;white-space:nowrap">${v.zh} <small style="opacity:.6">${v.n}</small></a>`).join(""); box.appendChild(div); });
+    document.getElementById("coveredCount").textContent=` ${total} 家拍行 · ${items.length} 件在拍玉器 / ${total} houses · ${items.length} live lots`;
+  }catch(e){ document.getElementById("coveredCount").textContent=" (加载失败 / failed to load auctions.json)"; }
+})();
+</script>
+
+<div id="app"></div>
+
+<footer>
+  <span class="zh">说明:本名录基于公开信息整理,成交纪录与专长仅供参考;高古玉真伪与流传有序极为关键,送拍/竞买前务必核验来源与著录。出价以各行官方页面为准。</span>
+  <span class="eo">Compiled from public information; records & specialties for reference only. For archaic jade, authenticity and provenance are critical — verify before consigning or bidding.</span><br>
+  <span class="zh">数据点来源 / Sources:</span>
+  <a class="site" href="https://en.thevalue.com/articles/christies-hong-kong-cosmic-essence-archaic-jades-from-the-lantien-shanfang-collection-fall-sales-result" target="_blank">Christie's 蓝田山房古玉专场</a> ·
+  <a class="site" href="https://en.thevalue.com/articles/bonhams-new-york-asia-week-2023-jj-lally-chinese-works-of-art" target="_blank">Bonhams J.J. Lally</a> ·
+  <a class="site" href="https://www.sothebys.com/en/departments/chinese-works-of-art" target="_blank">Sotheby's Chinese Works of Art</a> ·
+  <a class="site" href="https://www.open-jade.com/newsshow/305.html" target="_blank">开门文话社 古玉成交纪录</a>
+</footer>
+
+<script>
+const HOUSES = {
+ "第一梯队 · 国际拍卖行 / International — top tier":[
+  {zh:"苏富比",en:"Sotheby's",loc:"香港·伦敦·纽约·巴黎",agg:0,cons:1,site:"https://www.sothebys.com/en/departments/chinese-works-of-art",
+   desc:{zh:"中国艺术品全门类,新石器至清代玉器;纽约 Breuer 新馆中国艺术专场。高古玉精品常见。",en:"Full-range Chinese works of art incl. Neolithic–Qing jades; archaic jade highlights frequent."}},
+  {zh:"佳士得",en:"Christie's",loc:"香港·伦敦·纽约",agg:0,cons:1,site:"https://www.christies.com/en/department/chinese-works-of-art-30",
+   desc:{zh:"高古玉重镇——「蓝田山房古玉专场」成交约 2800 万美元。",en:"A powerhouse for archaic jade — 'Lantien Shanfang' archaic jades sale ~US$28m."}},
+  {zh:"邦瀚斯",en:"Bonhams",loc:"香港·伦敦·纽约",agg:1,cons:1,site:"https://www.bonhams.com/department/CKS-CHI/chinese-art/",
+   desc:{zh:"中国艺术强项,白玉/碧玉及高古玉;J.J. Lally 专场红山玉人超估价 40 倍至约 150 万美元。已并入 Skinner/Bonhams 体系,部分上 Invaluable。",en:"Strong Chinese art; J.J. Lally neolithic jade soared 40× to ~US$1.5m. Some lots feed Invaluable."}},
+ ],
+ "专长古玉 · 专业行 / Jade-focused specialists":[
+  {zh:"翟刻(Zacke)",en:"Galerie Zacke",loc:"维也纳 Vienna",agg:1,cons:1,site:"https://www.zacke.at/",
+   desc:{zh:"专设「旧藏中国古玉」专场,数量大、门槛较低;上 LiveAuctioneers/Invaluable 实时竞拍。",en:"Runs dedicated 'Chinese Archaic Jades from Old Collections' sales; bids live via LiveAuctioneers/Invaluable."},
+   caveat:{zh:"藏家社区对部分拍品真伪有讨论,务必自行核验来源与著录。",en:"Some lots have drawn authenticity debate in collector forums — do your own provenance diligence."}},
+  {zh:"J.J. Lally & Co.",en:"J.J. Lally",loc:"纽约(古董商)",agg:0,cons:0,site:"https://www.jjlally.com/",
+   desc:{zh:"顶级中国古玉古董商,旧藏流传有序,精品多经邦瀚斯专场释出。",en:"Top archaic-jade dealer; impeccable provenance, collections released via Bonhams sales."}},
+ ],
+ "国内拍卖行 / Mainland China":[
+  {zh:"中国嘉德",en:"China Guardian",loc:"北京·香港",agg:0,cons:1,site:"https://www.cguardian.com/",
+   desc:{zh:"历代古玉强项,汉代玉璧曾成交 ¥2355 万。国内高古玉主力之一。",en:"Strong in jades of all periods; a Han jade bi reached ¥23.55m."}},
+  {zh:"北京保利",en:"Poly Auction",loc:"北京·香港",agg:0,cons:1,site:"https://www.polypm.com.cn/",
+   desc:{zh:"红山文化玉像曾拍出 ¥2357 万;高古玉与明清玉器俱强。",en:"A Hongshan jade figure realized ¥23.57m; strong in archaic & Ming-Qing jade."}},
+  {zh:"西泠印社",en:"Xiling Yinshe",loc:"杭州",agg:0,cons:1,site:"https://www.xlysauc.com/",
+   desc:{zh:"常设「历代古玉专场」,文人藏家群体深厚。",en:"Regular 'jades through the dynasties' sales; deep scholar-collector base."}},
+  {zh:"华艺国际",en:"Holly's / Huayi",loc:"广州·北京·香港",agg:0,cons:1,site:"https://www.hollys.com.cn/",
+   desc:{zh:"南方龙头,玉器与古董珍玩专场。",en:"Leading southern house; jade and works-of-art sales."}},
+  {zh:"北京荣宝 / 翰海",en:"Rongbao / Hanhai",loc:"北京",agg:0,cons:1,site:"https://www.ronbao.com/",
+   desc:{zh:"老牌国营背景拍卖行,古玉玉器常设。",en:"Long-established Beijing houses with regular jade offerings."}},
+ ],
+ "欧美区域行 / Western regional (strong Asian art)":[
+  {zh:"woolley & wallis",en:"Woolley & Wallis",loc:"英国 Salisbury",agg:1,cons:1,site:"https://www.woolleyandwallis.co.uk/departments/asian-art.aspx",
+   desc:{zh:"英国亚洲艺术强行,玉器常有惊喜;上 the-saleroom 实时竞拍。",en:"Top UK Asian-art house; jade surprises common. Live via the-saleroom."}},
+  {zh:"罗斯伯里 / 宝龙系",en:"Roseberys · Dreweatts · Lyon&Turnbull",loc:"伦敦·爱丁堡",agg:1,cons:1,site:"https://www.roseberys.co.uk/",
+   desc:{zh:"伦敦多家区域行设亚洲艺术/中国玉器专场,门槛较国际三大低;多上 the-saleroom。",en:"London regional houses with Asian-art/jade sales, lower entry than the big three; mostly on the-saleroom."}},
+  {zh:"纳高 / 雷蒙",en:"Nagel · Lempertz",loc:"德国 斯图加特·科隆",agg:1,cons:1,site:"https://www.auction.de/",
+   desc:{zh:"德国亚洲艺术主力,高古玉时有出现;上 Invaluable/lot-tissimo。",en:"German Asian-art leaders; archaic jade appears periodically. On Invaluable/lot-tissimo."}},
+  {zh:"海瑞德 / 雅文",en:"Heritage · Freeman's | Hindman",loc:"美国",agg:1,cons:1,site:"https://www.ha.com/c/department.zx?id=131",
+   desc:{zh:"美国大型行,亚洲艺术专场含玉器;Heritage 自有 HA Live 实时竞拍。",en:"Major US houses; Asian-art sales incl. jade. Heritage runs HA Live."}},
+  {zh:"拉克·梅森(iGavel)",en:"Lark Mason / iGavel",loc:"美国(线上)",agg:1,cons:1,site:"https://www.igavelauctions.com/",
+   desc:{zh:"亚洲艺术专家创办的线上拍卖,玉器与文房,全程在线竞拍。",en:"Online auctions founded by an Asian-art specialist; jade & scholar's objects, fully online."}},
+ ],
+ "实时聚合平台 / Aggregator platforms (the real live feed)":[
+  {zh:"LiveAuctioneers",en:"LiveAuctioneers",loc:"全球",agg:1,cons:0,site:"https://www.liveauctioneers.com/",
+   desc:{zh:"数千家拍卖行实时同步,搜「archaic jade / Chinese jade」可见全球在拍。古玉聚合首选来源。",en:"Thousands of houses synced live; search 'archaic jade' for global live lots. Prime feed."}},
+  {zh:"Invaluable",en:"Invaluable",loc:"全球",agg:1,cons:0,site:"https://www.invaluable.com/",
+   desc:{zh:"与 LiveAuctioneers 并列的大型聚合,欧美行覆盖广。",en:"Major aggregator alongside LiveAuctioneers; broad Euro-US coverage."}},
+  {zh:"the saleroom",en:"the-saleroom",loc:"英国/欧洲",agg:1,cons:0,site:"https://www.the-saleroom.com/",
+   desc:{zh:"英国与欧洲区域行的实时竞拍门户,玉器货源密集。",en:"Live portal for UK/European regional houses; dense jade supply."}},
+  {zh:"易拍全球",en:"epailive",loc:"中国/全球",agg:1,cons:0,site:"https://www.epailive.com/",
+   desc:{zh:"面向华人藏家的全球拍卖聚合,可中文检索海外玉器专场。",en:"Chinese-facing global auction aggregator; search overseas jade sales in Chinese."}},
+  {zh:"Barnebys",en:"Barnebys",loc:"全球",agg:1,cons:0,site:"https://www.barnebys.com/",
+   desc:{zh:"拍卖搜索聚合,适合跨平台发现古玉拍品。",en:"Auction search aggregator; good for cross-platform jade discovery."}},
+  {zh:"eBay",en:"eBay",loc:"全球(C2C)",agg:1,cons:0,site:"https://www.ebay.com/",
+   desc:{zh:"个人卖家与小行的玉器竞拍,数量大、真伪参差;scraper.py 已开箱即用接入。",en:"Individual/small-seller jade auctions; high volume, mixed authenticity. Already wired in scraper.py."}},
+ ]
+};
+
+function render(){
+  const lang=document.body.dataset.lang, app=document.getElementById("app");
+  app.innerHTML="";
+  for(const [sec,list] of Object.entries(HOUSES)){
+    const [zhSec,enSec]=sec.split(" / ");
+    const s=document.createElement("section");
+    s.innerHTML=`<div class="sec-h">${lang==="en"?enSec:zhSec}</div>`;
+    const g=document.createElement("div");g.className="grid";
+    list.forEach(h=>{
+      const name=lang==="en"?h.en:h.zh, alt=lang==="en"?h.zh:h.en;
+      const desc=lang==="en"?h.desc.en:h.desc.zh;
+      let tags="";
+      if(h.agg)tags+=`<span class="tag agg">● ${lang==="en"?"aggregatable":"可实时聚合"}</span>`;
+      if(h.cons)tags+=`<span class="tag cons">${lang==="en"?"overseas consign":"接受海外寄拍"}</span>`;
+      const cav=h.caveat?`<div class="caveat">⚠ ${lang==="en"?h.caveat.en:h.caveat.zh}</div>`:"";
+      const card=document.createElement("div");card.className="house";
+      card.innerHTML=`
+        <div class="h-top"><span class="h-name">${name}</span><span class="h-en">${alt}</span>
+          <span class="h-loc">${h.loc}</span></div>
+        <div class="h-desc">${desc}</div>
+        <div class="h-tags">${tags}</div>
+        ${cav}
+        <div class="h-foot"><a class="site" href="${h.site}" target="_blank" rel="noopener">${lang==="en"?"Official site ↗":"官网 ↗"}</a></div>`;
+      g.appendChild(card);
+    });
+    s.appendChild(g);app.appendChild(s);
+  }
+}
+// ---------------- 实时玉影 / live photo gallery ----------------
+const CUR={USD:"$",CNY:"¥",GBP:"£",EUR:"€",HKD:"HK$",CAD:"C$",AUD:"A$"};
+let LIVE=[];
+function cd(iso){
+  if(!iso)return{t:"",c:""};
+  const ms=new Date(iso)-Date.now(); if(ms<=0)return{t:"已结束 / ended",c:""};
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  return{t:d>0?`${d}天${h}时`:`${h}时${m}分`,c:ms<864e5?"live":""};
+}
+async function loadLive(){
+  const lang=document.body.dataset.lang;
+  const st=document.getElementById("liveStatus");
+  try{
+    // 优先 /api/jade(Vercel 服务端实时,含照片);否则回退本地 live-jade.json
+    let j=null;
+    for(const u of ["/api/jade?_="+Date.now(), "live-jade.json?_="+Date.now()]){
+      try{ const rr=await fetch(u); if(!rr.ok) continue;
+        const jj=await rr.json(); if(jj.items && jj.items.length){ j=jj; break; } }catch(_){}
+    }
+    if(!j) throw 0;
+    LIVE=(j.items||[]).filter(x=>x.image);   // 画廊只显示有照片的 / photos only
+    const upd=j.generated_at?new Date(j.generated_at).toLocaleString():"";
+    if(!LIVE.length) throw 1;
+    st.innerHTML = lang==="en"
+      ? `<b>${LIVE.length}</b> real lots · updated ${upd}. Photos & links are live from each house.`
+      : `<b>${LIVE.length}</b> 件真实拍品 · 更新于 ${upd}。照片与链接来自各拍卖行实时数据。`;
+  }catch(e){
+    LIVE=[];
+    st.innerHTML = lang==="en"
+      ? `No live photos loaded yet. This gallery shows real lots from <code>live-jade.json</code> (same folder). Populate it by running <code>scraper.py</code> locally, or ask me to harvest current lots via the Chrome extension.`
+      : `尚未载入实时照片。本画廊读取同目录 <code>live-jade.json</code> 中的真实拍品。填充方式:在本机运行 <code>scraper.py</code>,或让我连接 Chrome 扩展现场抓取当前在拍玉器。`;
+  }
+  document.getElementById("liveCount").textContent = LIVE.length?`(${LIVE.length})`:"";
+  renderLive();
+}
+function renderLive(){
+  const lang=document.body.dataset.lang, g=document.getElementById("liveGrid"); g.innerHTML="";
+  LIVE.forEach(i=>{
+    const title=lang==="en"?(i.title_en||i.title_zh):(i.title_zh||i.title_en);
+    const house=lang==="en"?(i.house_en||i.house):(i.house||i.house_en);
+    const c=cd(i.end_time);
+    const stat=i.status==="upcoming"
+      ? `<div class="lstat up">${lang==="en"?"UPCOMING":"即将拍"}</div>`
+      : `<div class="lstat live">${lang==="en"?"LIVE":"正在拍"}</div>`;
+    const price=i.current_bid?`<div class="lprice">${(CUR[i.currency]||"")+Math.round(i.current_bid).toLocaleString()}</div>`:"";
+    const a=document.createElement("a");
+    a.className="lcard"; a.href=i.url||"#"; a.target="_blank"; a.rel="noopener";
+    a.innerHTML=`
+      <div class="lthumb">
+        ${i.image?`<img loading="lazy" referrerpolicy="no-referrer" src="${i.image}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:""}
+        <div class="lph" style="display:${i.image?'none':'grid'}">玉</div>
+        <div class="lbadge">${house||""}</div>
+        ${stat}
+        ${c.t?`<div class="lcd ${c.c}">${c.t}</div>`:""}
+      </div>
+      <div class="lbody"><div class="ltt">${title}</div>${price}</div>`;
+    g.appendChild(a);
+  });
+}
+
+document.getElementById("langBtn").addEventListener("click",()=>{
+  document.body.dataset.lang=document.body.dataset.lang==="zh"?"en":"zh";render();renderLive();loadLive();});
+render();
+loadLive();
+setInterval(loadLive,60000);   // 每 60 秒重载实时照片 / reload live photos
+</script>
+</body>
+</html>

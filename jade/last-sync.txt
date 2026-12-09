@@ -1,0 +1,6 @@
+2026-12-08T18:21:26.765251+00:00
+LA too few (0), kept old
+artso ok 541 (img 0)
+artso details: 34/150 new fetched (waf 232), cache 4040
+bonhams failed: bonhams status 403 (kept old)
+woolley-wallis too few (0), kept old
