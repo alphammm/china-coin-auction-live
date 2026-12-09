@@ -1,0 +1,40 @@
+name: 玉器站 · 拍品照片本地化
+
+on:
+  push:
+    branches: ["claude/jade-auction-site-k53mke", "main"]
+    paths:                     # 回写的 jade/img 与 JSON 不在这里，不会自触发
+      - "jade/tools/**"
+      - ".github/workflows/jade-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jade-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - name: 下载并压缩拍品照片
+        run: python jade/tools/fetch_images.py
+      - name: 提交
+        run: |
+          git config user.name  "jade-images[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jade/img jade/auctions.json jade/live-jade.json
+          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
+          git commit -m "data: 拍品照片本地化（$(ls jade/img | wc -l) 张）"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+            sleep $((2**i))
+          done
